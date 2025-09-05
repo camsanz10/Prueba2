@@ -3,7 +3,7 @@ const addButton = document.getElementById('add-note-button');
 const notesContainer = document.getElementById('notes-container');
 const toggleThemeButton = document.getElementById('toggle-theme-button');
 const body = document.body;
-const colors = ['note-yellow'];
+const colors = ['note-yellow', 'note-blue', 'note-pink']; /* Agregué los tres colores */
 
 function createNoteElement(text, colorClass) {
     const noteDiv = document.createElement('div');
@@ -21,15 +21,15 @@ function createNoteElement(text, colorClass) {
 function saveNotes() {
     const notes = [];
     document.querySelectorAll('.note').forEach(note => {
-        const text = note.textContent.slice(0, -1); 
-        const color = [...note.classList].find(c => c.startsWith('note-'));
+        const text = note.textContent.slice(0, -1); /* Quité la x del texto */
+        const color = [...note.classList].find(c => c.startsWith('note-')); /* Se guarda el color */
         notes.push({ text, color });
     });
-    localStorage.setItem('notes', JSON.stringify(notes));
+    localStorage.setItem('notes', JSON.stringify(notes)); /* Ahora ya se guarda en el LocalStorage */
 }
 
 function loadNotes() {
-    const storedNotes = localStorage.getItem('notes');
+    const storedNotes = localStorage.getItem('notes'); /* Se lee en el LocalStorage */
     if (storedNotes) {
         const notes = JSON.parse(storedNotes);
         notes.forEach(noteData => {
@@ -43,7 +43,7 @@ function setInitialTheme() {
     const isDarkMode = localStorage.getItem('isDarkMode') === 'true';
     if (isDarkMode) {
         body.classList.add('dark-mode');
-        toggleThemeButton.textContent = 'Modo Claro';
+        toggleThemeButton.textContent = 'Modo Claro'; /* El botón se refleja al cargar */
     }
 }
 
@@ -54,14 +54,14 @@ noteInput.addEventListener('input', () => {
 toggleThemeButton.addEventListener('click', () => {
     body.classList.toggle('dark-mode');
     const isDarkMode = body.classList.contains('dark-mode');
-    localStorage.setItem('isDarkMode', isDarkMode);
+    localStorage.setItem('isDarkMode', isDarkMode); /* Se guarda el estado en el LocalStorage */
     toggleThemeButton.textContent = isDarkMode ? 'Modo Claro' : 'Modo Oscuro';
 });
 
 notesContainer.addEventListener('dblclick', (event) => {
     const target = event.target;
     if (target.classList.contains('note')) {
-        const currentText = target.textContent.slice(0, -1);
+        const currentText = target.textContent.slice(0, -1); /* Se quitó la x del texto */
         target.textContent = '';
         target.classList.add('editing');
 
@@ -80,7 +80,7 @@ notesContainer.addEventListener('dblclick', (event) => {
             deleteButton.textContent = 'x';
             target.appendChild(deleteButton);
 
-            saveNotes();
+            saveNotes(); /* Se guarda al editar */
         }
         textarea.addEventListener('blur', saveEdit);
         textarea.addEventListener('keydown', (e) => {
@@ -101,14 +101,14 @@ addButton.addEventListener('click', () => {
 
         noteInput.value = '';
         addButton.disabled = true;
-        saveNotes();
+        saveNotes(); /* Antes no guardaba bien al crear */
     }
 });
 
 notesContainer.addEventListener('click', (event) => {
     if (event.target.classList.contains('delete-btn')) {
         event.target.parentElement.remove();
-        saveNotes();
+        saveNotes(); /* Se guarda después de borrar */
     }
 });
 
@@ -123,5 +123,5 @@ notesContainer.addEventListener('mouseout', (event) => {
     }
 });
 
-setInitialTheme();
-loadNotes();
+setInitialTheme(); /* Se inicia con lo guardado */
+loadNotes(); /* Carga las notas desde el LocalStorage */

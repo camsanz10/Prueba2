@@ -7,22 +7,22 @@ body {
 }
 
 .dark-mode { 
-    background-color: #222;   
-    color: #f4f4f4;          
+    background-color: #222; /* Antes era rojo */
+    color: #f4f4f4; /* Cambio de color */
 }
 
 #app-container { 
-    max-width: 600px;        
+    max-width: 600px; /* Cambio de 60px a 600px */  
     margin: auto; 
     background: white; 
     padding: 20px; 
-    border-radius: 8px;      
+    border-radius: 8px; /* Cambio 45px a 8px */     
     box-shadow: 0 0 10px rgba(0,0,0,0.1); 
     transition: background-color 0.5s; 
 }
 
 .dark-mode #app-container { 
-    background-color: #333; 
+    background-color: #333; /* Cambio de color */
 }
 
 #new-note-input { 
@@ -77,9 +77,9 @@ body {
     color: #dc3545; 
 }
 
-.note-yellow { background-color: #ffc; }
-.note-blue { background-color: #ccf; }
-.note-pink { background-color: #fcc; }
+.note-yellow { background-color: rgb(255, 255, 70); }
+.note-blue { background-color: rgb(72, 72, 255); }
+.note-pink { background-color: rgb(255, 99, 172); }
 
 #toggle-theme-button { 
     padding: 8px 12px; 
